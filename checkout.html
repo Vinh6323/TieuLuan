@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Thanh Toán</title>
+
+    <link rel="stylesheet"
+        href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+
+            <img src="images/logo-nav.png"
+                alt="Logo">
+
+        </a>
+
+        <nav>
+
+            <a href="index.html">Trang Chủ</a>
+
+            <div class="dropdown">
+
+        <a href="menu.html">
+            Thực Đơn
+            <i class="fa-solid fa-caret-down"></i>
+        </a>
+
+            <div class="dropdown-content">
+
+                <a href="#coffee">Cà Phê</a>
+
+                <a href="#tea">Trà</a>
+
+                <a href="#freeze">Freeze</a>
+
+            </div>
+
+        </div>
+
+            <a href="orders.html">
+                Món Đã Đặt
+                (<span id="cartCount">0</span>)
+            </a>
+
+            <!-- NÚT ĐĂNG NHẬP -->
+
+            <a
+                href="login.html"
+                id="loginBtn">
+
+                Đăng Nhập
+
+            </a>
+
+            <!-- USER MENU -->
+
+            <div
+                id="userMenu"
+                style="display:none;align-items:center;gap:10px;">
+
+                <img
+                    id="avatar"
+                    class="avatar"
+                    src="images/avatar.jpg">
+
+                <span
+                    id="userName">
+
+                </span>
+
+                <button
+                    onclick="logout()">
+
+                    Đăng Xuất
+
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- =========================
+         CHECKOUT
+    ========================== -->
+
+    <section class="checkout-section">
+
+        <div class="checkout-container">
+
+            <h1>
+
+                Thanh Toán Đơn Hàng
+
+            </h1>
+
+            <p>
+
+                Vui lòng nhập đầy đủ thông tin để hoàn tất đơn hàng.
+
+            </p>
+
+            <form class="checkout-form">
+
+                <label>
+
+                    Họ Và Tên
+
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Nhập họ và tên">
+
+                <label>
+
+                    Số Điện Thoại
+
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Nhập số điện thoại">
+
+                <label>
+
+                    Địa Chỉ Giao Hàng
+
+                </label>
+
+                <input
+                    type="text"
+                    id="address"
+                    placeholder="Nhập địa chỉ giao hàng">
+
+                <label>
+
+                    Ghi Chú
+
+                </label>
+
+                <textarea
+                    id="note"
+                    rows="4"
+                    placeholder="Ghi chú cho đơn hàng (nếu có)">
+                </textarea>
+
+                <label>
+
+                    Phương Thức Thanh Toán
+
+                </label>
+
+                <select
+                    id="payment"
+                    onchange="toggleQR()">
+
+                    <option value="cash">
+
+                        Thanh toán khi nhận hàng
+
+                    </option>
+
+                    <option value="bank">
+
+                        Chuyển khoản ngân hàng
+
+                    </option>
+
+                </select>
+
+                <!-- QR -->
+
+                <div
+                    id="qrBox"
+                    class="qr-box"
+                    style="display:none;">
+
+                    <h3>
+
+                        Quét Mã QR Để Thanh Toán
+
+                    </h3>
+
+                    <img
+                        src="images/maQR.jpg"
+                        alt="QR Code">
+
+                    <p>
+
+                        Nội dung chuyển khoản:
+                        HIGHLANDSCOFFEE
+
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="checkout-btn"
+                    onclick="checkout()">
+
+                    Xác Nhận Thanh Toán
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <!-- CỘT 1 -->
+
+            <div class="footer-box">
+
+                <img
+                    src="images/logo--footer.png"
+                    class="footer-logo"
+                    alt="Logo">
+
+                <p>
+
+                    Highlands Coffee Demo Website
+
+                </p>
+
+            </div>
+
+            <!-- CỘT 2 -->
+
+            <div class="footer-box">
+
+                <h3>
+
+                    Thông Tin Liên Hệ
+
+                </h3>
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    0949996548
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    coffee@gmail.com
+
+                </p>
+
+                <p>
+
+                    <i class="fa-brands fa-facebook"></i>
+
+                    Highlands Coffee
+
+                </p>
+
+            </div>
+
+            <!-- CỘT 3 -->
+
+            <div class="footer-box">
+
+                <h3>
+
+                    Địa Chỉ
+
+                </h3>
+
+                <p>
+
+                    TP. Hồ Chí Minh
+
+                </p>
+
+                <iframe
+                    src="https://maps.google.com/maps?q=Ho%20Chi%20Minh&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                </iframe>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            © 2026 Highlands Coffee Demo.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+    <!-- =========================
+         BACK TO TOP
+    ========================== -->
+
+    <button id="topBtn">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+    <!-- JS -->
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

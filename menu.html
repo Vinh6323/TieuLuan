@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>Thực Đơn</title>
+
+<link rel="stylesheet"
+    href="css/style.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<a href="index.html" class="logo">
+    <img src="images/logo-nav.png">
+</a>
+
+<nav>
+
+    <a href="index.html">Trang Chủ</a>
+
+    <div class="dropdown">
+
+        <a href="menu.html">
+            Thực Đơn
+            <i class="fa-solid fa-caret-down"></i>
+        </a>
+
+            <div class="dropdown-content">
+
+                <a href="#coffee">Cà Phê</a>
+
+                <a href="#tea">Trà</a>
+
+                <a href="#freeze">Freeze</a>
+
+            </div>
+
+        </div>
+
+    <a href="orders.html">
+        Món Đã Đặt
+        (<span id="cartCount">0</span>)
+    </a>
+
+    <!-- NÚT ĐĂNG NHẬP -->
+
+    <a
+        href="login.html"
+        id="loginBtn">
+
+        Đăng Nhập
+
+    </a>
+
+    <!-- USER MENU -->
+
+    <div
+        id="userMenu"
+        style="display:none;align-items:center;gap:10px;">
+
+        <img
+            id="avatar"
+            class="avatar"
+            src="images/avatar.jpg">
+
+        <span
+            id="userName">
+
+        </span>
+
+        <button
+            onclick="logout()">
+
+            Đăng Xuất
+
+        </button>
+
+    </div>
+
+</nav>
+    
+</header>
+
+<section id="coffee" class="menu-section">
+
+    <div class="menu-filter">
+
+        <a href="#coffee" class="filter-btn">Cà Phê</a>
+
+        <a href="#tea" class="filter-btn">Trà</a>
+
+        <a href="#freeze" class="filter-btn">Freeze</a>
+
+    </div>
+
+   <!-- CÀ PHÊ -->
+<section id="coffee" class="menu-section">
+
+<h2>Cà Phê</h2>
+
+<div class="cards">
+
+    <!-- Món 1 -->
+    <div class="card">
+
+        <img src="images/caphesuada.jpg">
+
+        <h3>Cà Phê Sữa Đá</h3>
+
+        <p>39.000đ</p>
+
+        <select class="size">
+            <option value="0">
+                Size M
+            </option>
+
+            <option value="5000">
+                Size L
+            </option>
+
+            <option value="10000">
+                Size XL
+            </option>
+        </select>
+
+        <input type="number"
+               value="1"
+               min="1"
+               class="qty">
+
+        <button
+            onclick="addToCart('Cà Phê Sữa Đá',39000,this)">
+            Đặt Món
+        </button>
+
+    </div>
+
+    <!-- Món 2 -->
+    <div class="card">
+
+        <img src="images/caphedenda.jpg">
+
+        <h3>Cà Phê Đen Đá</h3>
+
+        <p>35.000đ</p>
+
+        <select class="size">
+            <option value="0">
+                Size M
+            </option>
+
+            <option value="5000">
+                Size L
+            </option>
+
+            <option value="10000">
+                Size XL
+            </option>
+        </select>
+
+        <input type="number"
+               value="1"
+               min="1"
+               class="qty">
+
+        <button
+            onclick="addToCart('Cà Phê Đen Đá',35000,this)">
+            Đặt Món
+        </button>
+
+    </div>
+
+    <!-- Món 3 -->
+    <div class="card">
+
+        <img src="images/bacxiu.jpg">
+
+        <h3>Bạc Xỉu</h3>
+
+        <p>45.000đ</p>
+
+        <select class="size">
+            <option value="0">
+                Size M
+            </option>
+
+            <option value="5000">
+                Size L
+            </option>
+
+            <option value="10000">
+                Size XL
+            </option>
+        </select>
+
+        <input type="number"
+               value="1"
+               min="1"
+               class="qty">
+
+        <button
+            onclick="addToCart('Bạc Xỉu',45000,this)">
+            Đặt Món
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- TRÀ -->
+<section id="tea" class="menu-section">
+
+    <h2>Trà</h2>
+
+    <div class="cards">
+
+        <!-- Trà Thanh Đào -->
+        <div class="card">
+
+            <img src="images/trathanhdao.jpg">
+
+            <h3>Trà Thanh Đào</h3>
+
+            <p>49.000đ</p>
+
+            <select class="size">
+            <option value="0">
+                Size M
+            </option>
+
+            <option value="5000">
+                Size L
+            </option>
+
+            <option value="10000">
+                Size XL
+            </option>
+        </select>
+
+            <input
+                type="number"
+                value="1"
+                min="1"
+                class="qty">
+
+            <button
+                onclick="addToCart('Trà Thanh Đào',49000,this)">
+                Đặt Món
+            </button>
+
+        </div>
+
+        <!-- Trà Sen Vàng -->
+        <div class="card">
+
+            <img src="images/trasenvang.jpg">
+
+            <h3>Trà Sen Vàng</h3>
+
+            <p>55.000đ</p>
+
+            <select class="size">
+            <option value="0">
+                Size M
+            </option>
+
+            <option value="5000">
+                Size L
+            </option>
+
+            <option value="10000">
+                Size XL
+            </option>
+        </select>
+
+            <input
+                type="number"
+                value="1"
+                min="1"
+                class="qty">
+
+            <button
+                onclick="addToCart('Trà Sen Vàng',55000,this)">
+                Đặt Món
+            </button>
+
+        </div>
+
+        <!-- Trà Thạch Vải -->
+        <div class="card">
+
+            <img src="images/trathachvai.jpg">
+
+            <h3>Trà Thạch Vải</h3>
+
+            <p>52.000đ</p>
+
+            <select class="size">
+            <option value="0">
+                Size M
+            </option>
+
+            <option value="5000">
+                Size L
+            </option>
+
+            <option value="10000">
+                Size XL
+            </option>
+        </select>
+
+            <input
+                type="number"
+                value="1"
+                min="1"
+                class="qty">
+
+            <button
+                onclick="addToCart('Trà Thạch Vải',52000,this)">
+                Đặt Món
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FREEZE -->
+<section id="freeze" class="menu-section">
+
+    <h2>Freeze</h2>
+
+    <div class="cards">
+
+        <!-- Freeze Trà Xanh -->
+        <div class="card">
+
+            <img src="images/FREEZE_TRA_XANH.jpg">
+
+            <h3>Freeze Trà Xanh</h3>
+
+            <p>55.000đ</p>
+
+            <select class="size">
+            <option value="0">
+                Size M
+            </option>
+
+            <option value="5000">
+                Size L
+            </option>
+
+            <option value="10000">
+                Size XL
+            </option>
+        </select>
+
+            <input
+                type="number"
+                value="1"
+                min="1"
+                class="qty">
+
+            <button
+                onclick="addToCart('Freeze Trà Xanh',55000,this)">
+                Đặt Món
+            </button>
+
+        </div>
+
+        <!-- Freeze Chocolate -->
+        <div class="card">
+
+            <img src="images/Freeze Chocolate.jpg">
+
+            <h3>Freeze Chocolate</h3>
+
+            <p>59.000đ</p>
+
+            <select class="size">
+            <option value="0">
+                Size M
+            </option>
+
+            <option value="5000">
+                Size L
+            </option>
+
+            <option value="10000">
+                Size XL
+            </option>
+        </select>
+
+            <input
+                type="number"
+                value="1"
+                min="1"
+                class="qty">
+
+            <button
+                onclick="addToCart('Freeze Chocolate',59000,this)">
+                Đặt Món
+            </button>
+
+        </div>
+
+        <!-- Freeze Caramel -->
+        <div class="card">
+
+            <img src="images/Freeze Caramel.jpg">
+
+            <h3>Freeze Caramel</h3>
+
+            <p>62.000đ</p>
+
+            <select class="size">
+            <option value="0">
+                Size M
+            </option>
+
+            <option value="5000">
+                Size L
+            </option>
+
+            <option value="10000">
+                Size XL
+            </option>
+        </select>
+
+            <input
+                type="number"
+                value="1"
+                min="1"
+                class="qty">
+
+            <button
+                onclick="addToCart('Freeze Caramel',62000,this)">
+                Đặt Món
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================
+         BACK TO TOP
+    ========================== -->
+
+    <button id="topBtn">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
+
+<script src="js/main.js"></script>
+
+</body>
+
+</html>
